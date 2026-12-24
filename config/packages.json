@@ -25,14 +25,6 @@
       "repository": "timmo001/ha-bridge",
       "architectures": ["x86_64"]
     },
-    "home-assistant-tui-bin": {
-      "repository": "timmo001/home-assistant-tui",
-      "architectures": ["x86_64"]
-    },
-    "home-assistant-tui-git": {
-      "repository": "timmo001/home-assistant-tui",
-      "architectures": ["x86_64"]
-    },
     "kestrel-nvr-bin": {
       "repository": "timmo001/kestrel",
       "architectures": ["x86_64"]
