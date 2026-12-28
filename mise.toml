@@ -13,7 +13,7 @@ hk = "2.19.0"
 uv = "0.13.14"
 python = "3.14.11"
 "pipx:yamllint" = "1.38.0"
-"npm:markdownlint-cli2" = "0.24.2"
+"npm:markdownlint-cli2" = "0.25.0"
 actionlint = "1.7.12"
 
 [tasks.install]
