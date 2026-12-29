@@ -193,7 +193,7 @@ jobs:
         id: deployment
         continue-on-error: true
         # yamllint disable-line rule:line-length
-        uses: timmo001/workflows/.github/actions/arch-source-deployment@637dc264365ccb89a21275deb5c95f12d08e4ccf # 20261223.1
+        uses: timmo001/workflows/.github/actions/arch-source-deployment@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         env:
           GH_TOKEN: ${{ secrets.SOURCE_ARTIFACT_TOKEN }}
         with:
@@ -206,7 +206,7 @@ jobs:
       - name: Download current repository state
         if: steps.candidate.outputs.format == 'arch'
         # yamllint disable-line rule:line-length
-        uses: timmo001/workflows/.github/actions/r2-objects@637dc264365ccb89a21275deb5c95f12d08e4ccf # 20261223.1
+        uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
           command: sync
           direction: down
@@ -276,7 +276,7 @@ jobs:
       - name: Upload immutable packages first
         if: steps.candidate.outputs.format == 'arch'
         # yamllint disable-line rule:line-length
-        uses: timmo001/workflows/.github/actions/r2-objects@637dc264365ccb89a21275deb5c95f12d08e4ccf # 20261223.1
+        uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
           command: cp
           recursive: "true"
@@ -291,7 +291,7 @@ jobs:
       - name: Upload recovery manifests
         if: steps.candidate.outputs.format == 'arch'
         # yamllint disable-line rule:line-length
-        uses: timmo001/workflows/.github/actions/r2-objects@637dc264365ccb89a21275deb5c95f12d08e4ccf # 20261223.1
+        uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
           command: cp
           recursive: "true"
@@ -306,7 +306,7 @@ jobs:
       - name: Upload timmo.files.tar.zst
         if: steps.candidate.outputs.format == 'arch'
         # yamllint disable-line rule:line-length
-        uses: timmo001/workflows/.github/actions/r2-objects@637dc264365ccb89a21275deb5c95f12d08e4ccf # 20261223.1
+        uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
           command: cp
           local-path: output/timmo.files.tar.zst
@@ -319,7 +319,7 @@ jobs:
       - name: Upload timmo.files
         if: steps.candidate.outputs.format == 'arch'
         # yamllint disable-line rule:line-length
-        uses: timmo001/workflows/.github/actions/r2-objects@637dc264365ccb89a21275deb5c95f12d08e4ccf # 20261223.1
+        uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
           command: cp
           local-path: output/timmo.files
@@ -332,7 +332,7 @@ jobs:
       - name: Upload timmo.db.tar.zst
         if: steps.candidate.outputs.format == 'arch'
         # yamllint disable-line rule:line-length
-        uses: timmo001/workflows/.github/actions/r2-objects@637dc264365ccb89a21275deb5c95f12d08e4ccf # 20261223.1
+        uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
           command: cp
           local-path: output/timmo.db.tar.zst
@@ -345,7 +345,7 @@ jobs:
       - name: Upload timmo.db
         if: steps.candidate.outputs.format == 'arch'
         # yamllint disable-line rule:line-length
-        uses: timmo001/workflows/.github/actions/r2-objects@637dc264365ccb89a21275deb5c95f12d08e4ccf # 20261223.1
+        uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
           command: cp
           local-path: output/timmo.db
@@ -358,7 +358,7 @@ jobs:
       - name: Purge mutable repository URLs
         if: steps.candidate.outputs.format == 'arch'
         # yamllint disable-line rule:line-length
-        uses: timmo001/workflows/.github/actions/cloudflare-purge-cache@637dc264365ccb89a21275deb5c95f12d08e4ccf # 20261223.1
+        uses: timmo001/workflows/.github/actions/cloudflare-purge-cache@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
           zone-id: ${{ vars.CLOUDFLARE_ZONE_ID }}
           api-token: ${{ secrets.CLOUDFLARE_CACHE_PURGE_TOKEN }}
@@ -377,7 +377,7 @@ jobs:
       - name: Prune superseded package objects
         if: steps.candidate.outputs.format == 'arch'
         # yamllint disable-line rule:line-length
-        uses: timmo001/workflows/.github/actions/r2-objects@637dc264365ccb89a21275deb5c95f12d08e4ccf # 20261223.1
+        uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
           command: rm
           recursive: "true"
@@ -393,7 +393,7 @@ jobs:
       - name: Download current package repository state
         if: steps.candidate.outputs.format != 'arch'
         # yamllint disable-line rule:line-length
-        uses: timmo001/workflows/.github/actions/r2-objects@637dc264365ccb89a21275deb5c95f12d08e4ccf # 20261223.1
+        uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
           command: sync
           direction: down
@@ -470,7 +470,7 @@ jobs:
       - name: Upload new immutable objects first
         if: steps.candidate.outputs.format != 'arch'
         # yamllint disable-line rule:line-length
-        uses: timmo001/workflows/.github/actions/r2-objects@637dc264365ccb89a21275deb5c95f12d08e4ccf # 20261223.1
+        uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
           command: cp
           recursive: "true"
@@ -485,7 +485,7 @@ jobs:
       - name: Upload package recovery manifests
         if: steps.candidate.outputs.format != 'arch'
         # yamllint disable-line rule:line-length
-        uses: timmo001/workflows/.github/actions/r2-objects@637dc264365ccb89a21275deb5c95f12d08e4ccf # 20261223.1
+        uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
           command: cp
           recursive: "true"
@@ -500,7 +500,7 @@ jobs:
       - name: Upload package indexes
         if: steps.candidate.outputs.format != 'arch'
         # yamllint disable-line rule:line-length
-        uses: timmo001/workflows/.github/actions/r2-objects@637dc264365ccb89a21275deb5c95f12d08e4ccf # 20261223.1
+        uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
           command: cp
           recursive: "true"
@@ -515,7 +515,7 @@ jobs:
       - name: Upload signed repository index last
         if: steps.candidate.outputs.format != 'arch'
         # yamllint disable-line rule:line-length
-        uses: timmo001/workflows/.github/actions/r2-objects@637dc264365ccb89a21275deb5c95f12d08e4ccf # 20261223.1
+        uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
           command: cp
           recursive: "true"
@@ -530,7 +530,7 @@ jobs:
       - name: Purge mutable package repository URLs
         if: steps.candidate.outputs.format != 'arch'
         # yamllint disable-line rule:line-length
-        uses: timmo001/workflows/.github/actions/cloudflare-purge-cache@637dc264365ccb89a21275deb5c95f12d08e4ccf # 20261223.1
+        uses: timmo001/workflows/.github/actions/cloudflare-purge-cache@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
           zone-id: ${{ vars.CLOUDFLARE_ZONE_ID }}
           api-token: ${{ secrets.CLOUDFLARE_CACHE_PURGE_TOKEN }}
@@ -543,7 +543,7 @@ jobs:
       - name: Prune superseded package repository objects
         if: steps.candidate.outputs.format != 'arch'
         # yamllint disable-line rule:line-length
-        uses: timmo001/workflows/.github/actions/r2-objects@637dc264365ccb89a21275deb5c95f12d08e4ccf # 20261223.1
+        uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
           command: rm
           recursive: "true"
@@ -557,7 +557,7 @@ jobs:
         if: always() && steps.deployment.outputs.deployment-id != ''
         continue-on-error: true
         # yamllint disable-line rule:line-length
-        uses: timmo001/workflows/.github/actions/arch-source-deployment@637dc264365ccb89a21275deb5c95f12d08e4ccf # 20261223.1
+        uses: timmo001/workflows/.github/actions/arch-source-deployment@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         env:
           GH_TOKEN: ${{ secrets.SOURCE_ARTIFACT_TOKEN }}
         with:
