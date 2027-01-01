@@ -36,6 +36,8 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     environment: production
+    # No limit on the job, as it would count the wait for earlier publishes.
+    # The steps that could hang, and hold up every later publish, have their own
     steps:
       - name: Wait for earlier publishes
         env:
@@ -218,6 +220,7 @@ jobs:
           bucket: ${{ secrets.R2_BUCKET }}
       - name: Prepare signed repository state
         if: steps.candidate.outputs.format == 'arch'
+        timeout-minutes: 15
         env:
           ARCH_REPO_SIGNING_KEY: ${{ github.workspace }}/.work/signing-key.asc
           ARCH_REPO_SIGNING_PASSPHRASE: ${{ secrets.ARCH_REPO_SIGNING_PASSPHRASE }}
@@ -373,6 +376,7 @@ jobs:
             https://packages.timmo.dev/x86_64/recovery/previous.json.sig
       - name: Verify public repository
         if: steps.candidate.outputs.format == 'arch'
+        timeout-minutes: 10
         run: bash scripts/health-check.sh
       - name: Prune superseded package objects
         if: steps.candidate.outputs.format == 'arch'
@@ -405,6 +409,7 @@ jobs:
           bucket: ${{ secrets.R2_BUCKET }}
       - name: Prepare signed package repository
         if: steps.candidate.outputs.format != 'arch'
+        timeout-minutes: 15
         env:
           ARCH_REPO_SIGNING_KEY: ${{ github.workspace }}/.work/signing-key.asc
           ARCH_REPO_SIGNING_PASSPHRASE: ${{ secrets.ARCH_REPO_SIGNING_PASSPHRASE }}
@@ -537,6 +542,7 @@ jobs:
           files: ${{ steps.plan.outputs.purge }}
       - name: Verify public package repository
         if: steps.candidate.outputs.format != 'arch'
+        timeout-minutes: 10
         env:
           FORMAT: ${{ steps.candidate.outputs.format }}
         run: bash scripts/health-check-packages.sh "$FORMAT"

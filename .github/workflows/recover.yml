@@ -178,6 +178,7 @@ jobs:
             https://packages.timmo.dev/x86_64/recovery/current.json.sig
       - name: Verify public repository
         if: inputs.format == 'arch'
+        timeout-minutes: 10
         run: bash scripts/health-check.sh
       # RPM and APT recovery follows the upload plan the format's script
       # writes, like a publish, and never prunes recovery material
@@ -337,6 +338,7 @@ jobs:
           files: ${{ steps.plan.outputs.purge }}
       - name: Verify public package repository
         if: inputs.format != 'arch'
+        timeout-minutes: 10
         env:
           FORMAT: ${{ inputs.format }}
         run: bash scripts/health-check-packages.sh "$FORMAT"

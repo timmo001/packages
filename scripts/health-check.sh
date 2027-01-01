@@ -14,8 +14,10 @@ base_url="https://$hostname/$architecture"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
+# A download that stalls is dropped and tried again
 fetch() {
-  curl -fsS --retry 3 --retry-delay 2 --retry-all-errors "$@"
+  curl -fsS --connect-timeout 10 --speed-limit 1024 --speed-time 30 \
+    --retry 3 --retry-delay 2 --retry-all-errors "$@"
 }
 
 fetch "https://$hostname/timmo-arch-repo.asc" -o "$work/key.asc"
