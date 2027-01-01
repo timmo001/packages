@@ -34,6 +34,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Download repository state
         if: inputs.format == 'arch'
+        timeout-minutes: 10
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -47,6 +48,7 @@ jobs:
           bucket: ${{ secrets.R2_BUCKET }}
       - name: Prepare signed recovery state
         if: inputs.format == 'arch'
+        timeout-minutes: 15
         env:
           ARCH_REPO_SIGNING_KEY: ${{ github.workspace }}/.work/signing-key.asc
           ARCH_REPO_SIGNING_PASSPHRASE: ${{ secrets.ARCH_REPO_SIGNING_PASSPHRASE }}
@@ -75,6 +77,7 @@ jobs:
           rm -f "$ARCH_REPO_SIGNING_KEY"
       - name: Upload verified package objects
         if: inputs.format == 'arch'
+        timeout-minutes: 30
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -93,6 +96,7 @@ jobs:
           bucket: ${{ secrets.R2_BUCKET }}
       - name: Upload current recovery manifest
         if: inputs.format == 'arch'
+        timeout-minutes: 30
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -112,6 +116,7 @@ jobs:
       # One step per file keeps the database last, after what it lists
       - name: Upload timmo.files.tar.zst
         if: inputs.format == 'arch'
+        timeout-minutes: 30
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -125,6 +130,7 @@ jobs:
           bucket: ${{ secrets.R2_BUCKET }}
       - name: Upload timmo.files
         if: inputs.format == 'arch'
+        timeout-minutes: 30
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -138,6 +144,7 @@ jobs:
           bucket: ${{ secrets.R2_BUCKET }}
       - name: Upload timmo.db.tar.zst
         if: inputs.format == 'arch'
+        timeout-minutes: 30
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -151,6 +158,7 @@ jobs:
           bucket: ${{ secrets.R2_BUCKET }}
       - name: Upload timmo.db
         if: inputs.format == 'arch'
+        timeout-minutes: 30
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -164,6 +172,7 @@ jobs:
           bucket: ${{ secrets.R2_BUCKET }}
       - name: Purge mutable repository URLs
         if: inputs.format == 'arch'
+        timeout-minutes: 5
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/cloudflare-purge-cache@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -178,7 +187,7 @@ jobs:
             https://packages.timmo.dev/x86_64/recovery/current.json.sig
       - name: Verify public repository
         if: inputs.format == 'arch'
-        timeout-minutes: 10
+        timeout-minutes: 20
         run: bash scripts/health-check.sh
       # RPM and APT recovery follows the upload plan the format's script
       # writes, like a publish, and never prunes recovery material
@@ -192,6 +201,7 @@ jobs:
             >> "$GITHUB_OUTPUT"
       - name: Download package repository state
         if: inputs.format != 'arch'
+        timeout-minutes: 10
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -205,6 +215,7 @@ jobs:
           bucket: ${{ secrets.R2_BUCKET }}
       - name: Prepare signed package recovery
         if: inputs.format != 'arch'
+        timeout-minutes: 15
         env:
           ARCH_REPO_SIGNING_KEY: ${{ github.workspace }}/.work/signing-key.asc
           ARCH_REPO_SIGNING_PASSPHRASE: ${{ secrets.ARCH_REPO_SIGNING_PASSPHRASE }}
@@ -270,6 +281,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
       - name: Upload verified package repository objects
         if: inputs.format != 'arch'
+        timeout-minutes: 30
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -285,6 +297,7 @@ jobs:
           bucket: ${{ secrets.R2_BUCKET }}
       - name: Upload package recovery manifest
         if: inputs.format != 'arch'
+        timeout-minutes: 30
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -300,6 +313,7 @@ jobs:
           bucket: ${{ secrets.R2_BUCKET }}
       - name: Upload package indexes
         if: inputs.format != 'arch'
+        timeout-minutes: 30
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -315,6 +329,7 @@ jobs:
           bucket: ${{ secrets.R2_BUCKET }}
       - name: Upload signed repository index last
         if: inputs.format != 'arch'
+        timeout-minutes: 30
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -330,6 +345,7 @@ jobs:
           bucket: ${{ secrets.R2_BUCKET }}
       - name: Purge mutable package repository URLs
         if: inputs.format != 'arch'
+        timeout-minutes: 5
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/cloudflare-purge-cache@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -338,7 +354,7 @@ jobs:
           files: ${{ steps.plan.outputs.purge }}
       - name: Verify public package repository
         if: inputs.format != 'arch'
-        timeout-minutes: 10
+        timeout-minutes: 20
         env:
           FORMAT: ${{ inputs.format }}
         run: bash scripts/health-check-packages.sh "$FORMAT"

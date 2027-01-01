@@ -56,6 +56,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Validate dispatch contract
         id: contract
+        timeout-minutes: 5
         env:
           ARTIFACT_NAME: ${{ github.event.client_payload.artifact_name || inputs.artifact-name }}
           GH_TOKEN: ${{ secrets.SOURCE_ARTIFACT_TOKEN }}
@@ -84,6 +85,7 @@ jobs:
             echo "source_sha=$SOURCE_SHA"
           } >> "$GITHUB_OUTPUT"
       - name: Download validated candidate
+        timeout-minutes: 10
         env:
           GH_TOKEN: ${{ secrets.SOURCE_ARTIFACT_TOKEN }}
         run: |
@@ -193,6 +195,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
       - name: Start source deployment
         id: deployment
+        timeout-minutes: 5
         continue-on-error: true
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/arch-source-deployment@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
@@ -207,6 +210,7 @@ jobs:
           packageFile: ${{ steps.candidate.outputs.file }}
       - name: Download current repository state
         if: steps.candidate.outputs.format == 'arch'
+        timeout-minutes: 10
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -278,6 +282,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
       - name: Upload immutable packages first
         if: steps.candidate.outputs.format == 'arch'
+        timeout-minutes: 30
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -293,6 +298,7 @@ jobs:
           bucket: ${{ secrets.R2_BUCKET }}
       - name: Upload recovery manifests
         if: steps.candidate.outputs.format == 'arch'
+        timeout-minutes: 30
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -308,6 +314,7 @@ jobs:
       # One step per file keeps the database last, after what it lists
       - name: Upload timmo.files.tar.zst
         if: steps.candidate.outputs.format == 'arch'
+        timeout-minutes: 30
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -321,6 +328,7 @@ jobs:
           bucket: ${{ secrets.R2_BUCKET }}
       - name: Upload timmo.files
         if: steps.candidate.outputs.format == 'arch'
+        timeout-minutes: 30
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -334,6 +342,7 @@ jobs:
           bucket: ${{ secrets.R2_BUCKET }}
       - name: Upload timmo.db.tar.zst
         if: steps.candidate.outputs.format == 'arch'
+        timeout-minutes: 30
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -347,6 +356,7 @@ jobs:
           bucket: ${{ secrets.R2_BUCKET }}
       - name: Upload timmo.db
         if: steps.candidate.outputs.format == 'arch'
+        timeout-minutes: 30
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -360,6 +370,7 @@ jobs:
           bucket: ${{ secrets.R2_BUCKET }}
       - name: Purge mutable repository URLs
         if: steps.candidate.outputs.format == 'arch'
+        timeout-minutes: 5
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/cloudflare-purge-cache@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -376,10 +387,11 @@ jobs:
             https://packages.timmo.dev/x86_64/recovery/previous.json.sig
       - name: Verify public repository
         if: steps.candidate.outputs.format == 'arch'
-        timeout-minutes: 10
+        timeout-minutes: 20
         run: bash scripts/health-check.sh
       - name: Prune superseded package objects
         if: steps.candidate.outputs.format == 'arch'
+        timeout-minutes: 5
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -396,6 +408,7 @@ jobs:
       # objects, recovery manifests, package indexes, then the signed index
       - name: Download current package repository state
         if: steps.candidate.outputs.format != 'arch'
+        timeout-minutes: 10
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -474,6 +487,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
       - name: Upload new immutable objects first
         if: steps.candidate.outputs.format != 'arch'
+        timeout-minutes: 30
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -489,6 +503,7 @@ jobs:
           bucket: ${{ secrets.R2_BUCKET }}
       - name: Upload package recovery manifests
         if: steps.candidate.outputs.format != 'arch'
+        timeout-minutes: 30
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -504,6 +519,7 @@ jobs:
           bucket: ${{ secrets.R2_BUCKET }}
       - name: Upload package indexes
         if: steps.candidate.outputs.format != 'arch'
+        timeout-minutes: 30
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -519,6 +535,7 @@ jobs:
           bucket: ${{ secrets.R2_BUCKET }}
       - name: Upload signed repository index last
         if: steps.candidate.outputs.format != 'arch'
+        timeout-minutes: 30
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -534,6 +551,7 @@ jobs:
           bucket: ${{ secrets.R2_BUCKET }}
       - name: Purge mutable package repository URLs
         if: steps.candidate.outputs.format != 'arch'
+        timeout-minutes: 5
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/cloudflare-purge-cache@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -542,12 +560,13 @@ jobs:
           files: ${{ steps.plan.outputs.purge }}
       - name: Verify public package repository
         if: steps.candidate.outputs.format != 'arch'
-        timeout-minutes: 10
+        timeout-minutes: 20
         env:
           FORMAT: ${{ steps.candidate.outputs.format }}
         run: bash scripts/health-check-packages.sh "$FORMAT"
       - name: Prune superseded package repository objects
         if: steps.candidate.outputs.format != 'arch'
+        timeout-minutes: 5
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/r2-objects@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
         with:
@@ -561,6 +580,7 @@ jobs:
           bucket: ${{ secrets.R2_BUCKET }}
       - name: Finish source deployment
         if: always() && steps.deployment.outputs.deployment-id != ''
+        timeout-minutes: 5
         continue-on-error: true
         # yamllint disable-line rule:line-length
         uses: timmo001/workflows/.github/actions/arch-source-deployment@f6523bc2bea9b07400ddc83cf7dbfc278f054c36 # 20261229.0
