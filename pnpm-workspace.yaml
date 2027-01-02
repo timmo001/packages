@@ -3,4 +3,8 @@ allowBuilds:
   workerd: true
 # Renovate owns the default release delay and package-specific overrides.
 minimumReleaseAge: 0
+overrides:
+  # miniflare (through wrangler) pins ws to exactly 8.23.1, which has known
+  # vulnerabilities. Remove once wrangler's miniflare asks for 8.23.4 or later.
+  ws@8: ^8.23.4
 savePrefix: ""
